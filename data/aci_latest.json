@@ -1,7 +1,7 @@
 {
  "methodology_version": "0.2",
  "live_since": "2026-10-26",
- "as_of": "2026-11-27 22:33",
+ "as_of": "2026-11-28 22:33",
  "status": "live",
  "readings_through": "2026-11-27",
  "scoreboard_through": "2026-11-27",
@@ -26,7 +26,7 @@
     "reading_z": -0.244,
     "percentile_2y": 7.5,
     "legs": 136,
-    "trades_20d": 4113,
+    "trades_20d": 4114,
     "caveat": "Does not represent the library mean-reversion family; descriptive (audit 2026-10-28, rule 4: the probes track neither the library nor the live MR panel; the reading is kept as v0.2)"
    },
    "SC": {
@@ -40,7 +40,7 @@
  },
  "scoreboard": {
   "label": "Coincident; live production accounts; lagging by construction",
-  "as_of": "2026-11-27 22:09",
+  "as_of": "2026-11-28 22:09",
   "data_through": "2026-11-27",
   "tiers": [
    "P1"
@@ -52,10 +52,10 @@
   "families": {
    "TB": {
     "n_active": 17.0,
-    "breadth": 0.3333,
-    "mom_mean_z": 0.0191,
-    "mom_se": 0.1078,
-    "M": 0.1772,
+    "breadth": 0.2778,
+    "mom_mean_z": 0.0107,
+    "mom_se": 0.1077,
+    "M": 0.0997,
     "S": 80.8511,
     "dd_load": 0.178,
     "kill_count": 0.0,
@@ -68,13 +68,13 @@
    "MR": {
     "n_active": 12.0,
     "breadth": 0.1667,
-    "mom_mean_z": -0.1735,
+    "mom_mean_z": -0.174,
     "mom_se": 0.0595,
-    "M": -2.9162,
+    "M": -2.9244,
     "S": 0.6849,
     "dd_load": 0.38,
-    "kill_count": 3.0,
-    "kill_share": 0.25,
+    "kill_count": 2.0,
+    "kill_share": 0.1667,
     "date": "2026-11-27",
     "accounts": 28,
     "S_history_days": 293,
@@ -100,7 +100,7 @@
  },
  "pattern_integrity": {
   "label": "Leading candidate features; descriptive until T2 passes",
-  "as_of": "2026-11-27 21:58",
+  "as_of": "2026-11-28 21:58",
   "reading_date": "2026-11-27",
   "data_through": {
    "XAUUSD": "2026-11-27",
@@ -118,10 +118,10 @@
    "USDCAD": "2026-11-27",
    "GBPCHF": "2026-11-27",
    "RUSS2000": "2026-11-27",
-   "ETHUSD": "2026-11-27",
+   "ETHUSD": "2026-11-28",
    "GBPUSD": "2026-11-27",
    "EURJPY": "2026-11-27",
-   "BTCUSD": "2026-11-27",
+   "BTCUSD": "2026-11-28",
    "EURCHF": "2026-11-27",
    "CADJPY": "2026-11-27",
    "CHFJPY": "2026-11-27",
@@ -167,22 +167,22 @@
    "er20": 0.351,
    "ac15_5d": 0.107,
    "vr5": 0.267,
-   "bo_follow": 0.101,
-   "mr_hit": 0.211,
+   "bo_follow": 0.111,
+   "mr_hit": 0.2,
    "sess_fid": 0.212,
    "hl_time_dev": -0.434,
    "spread_rel": -0.117,
    "tick_rel": 1.35
   },
-  "drift": 4.857,
+  "drift": 4.858,
   "drift_pct_vs_ref": 91.8,
   "family_drift": {
-   "TB": 3.966,
-   "MR": 4.0,
+   "TB": 3.964,
+   "MR": 3.998,
    "SC": 3.565
   },
   "family_drift_pct_vs_ref": {
-   "TB": 87.2,
+   "TB": 87.0,
    "MR": 85.9,
    "SC": 88.0
   },
@@ -233,20 +233,20 @@
     "median_acct_z20": -0.0259,
     "median_alpha20": -0.1818,
     "alpha20_p25": -0.2766,
-    "alpha20_p75": 0.0075,
-    "share_above_benchmark": 0.2941
+    "alpha20_p75": -0.0306,
+    "share_above_benchmark": 0.1765
    },
    "MR": {
-    "reading_z": -0.2441,
+    "reading_z": -0.2438,
     "n_scored": 12,
-    "median_acct_z20": -0.1985,
-    "median_alpha20": 0.0457,
-    "alpha20_p25": -0.083,
-    "alpha20_p75": 0.1948,
-    "share_above_benchmark": 0.5
+    "median_acct_z20": -0.1809,
+    "median_alpha20": 0.0629,
+    "alpha20_p25": -0.0846,
+    "alpha20_p75": 0.1947,
+    "share_above_benchmark": 0.5833
    },
    "SC": {
-    "reading_z": 0.2162,
+    "reading_z": 0.2163,
     "n_scored": 4
    }
   }
@@ -416,8 +416,8 @@
   },
   "revisions_csv": "data/external_panel_revisions.csv",
   "revision_check": {
-   "print_date": "2026-11-27",
-   "base_print": "2026-11-26",
+   "print_date": "2026-11-28",
+   "base_print": "2026-11-27",
    "rows_revised": 0,
    "oldest_revised_date": "",
    "rows_revised_before_window": 0,
