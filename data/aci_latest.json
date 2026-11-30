@@ -1,7 +1,7 @@
 {
  "methodology_version": "0.2",
  "live_since": "2026-10-26",
- "as_of": "2026-11-28 22:33",
+ "as_of": "2026-11-29 22:21",
  "status": "live",
  "readings_through": "2026-11-27",
  "scoreboard_through": "2026-11-27",
@@ -17,30 +17,30 @@
   "label": "Hypothetical probe results on historical ticks with published costs; not investment performance",
   "families": {
    "TB": {
-    "reading_z": 0.156,
-    "percentile_2y": 94.6,
+    "reading_z": 0.165,
+    "percentile_2y": 95.4,
     "legs": 170,
-    "trades_20d": 4098
+    "trades_20d": 4104
    },
    "MR": {
     "reading_z": -0.244,
-    "percentile_2y": 7.5,
+    "percentile_2y": 7.7,
     "legs": 136,
-    "trades_20d": 4114,
+    "trades_20d": 4125,
     "caveat": "Does not represent the library mean-reversion family; descriptive (audit 2026-10-28, rule 4: the probes track neither the library nor the live MR panel; the reading is kept as v0.2)"
    },
    "SC": {
-    "reading_z": 0.216,
+    "reading_z": 0.212,
     "percentile_2y": 91.9,
     "legs": 102,
-    "trades_20d": 1011
+    "trades_20d": 1012
    }
   },
-  "cost_regime_R_per_trade": 0.2277
+  "cost_regime_R_per_trade": 0.2294
  },
  "scoreboard": {
   "label": "Coincident; live production accounts; lagging by construction",
-  "as_of": "2026-11-28 22:09",
+  "as_of": "2026-11-29 22:10",
   "data_through": "2026-11-27",
   "tiers": [
    "P1"
@@ -100,7 +100,7 @@
  },
  "pattern_integrity": {
   "label": "Leading candidate features; descriptive until T2 passes",
-  "as_of": "2026-11-28 21:58",
+  "as_of": "2026-11-29 21:58",
   "reading_date": "2026-11-27",
   "data_through": {
    "XAUUSD": "2026-11-27",
@@ -118,10 +118,10 @@
    "USDCAD": "2026-11-27",
    "GBPCHF": "2026-11-27",
    "RUSS2000": "2026-11-27",
-   "ETHUSD": "2026-11-28",
+   "ETHUSD": "2026-11-29",
    "GBPUSD": "2026-11-27",
    "EURJPY": "2026-11-27",
-   "BTCUSD": "2026-11-28",
+   "BTCUSD": "2026-11-29",
    "EURCHF": "2026-11-27",
    "CADJPY": "2026-11-27",
    "CHFJPY": "2026-11-27",
@@ -228,16 +228,16 @@
   "note": "Descriptive comparison of each live account with its family's probe reading; not a forecast, not a sizing instruction. The two sides are standardised differently (daily z of account returns against a two-year z of per-trade R), so alpha20 is a comparison, not a measured excess return.",
   "families": {
    "TB": {
-    "reading_z": 0.1559,
+    "reading_z": 0.1647,
     "n_scored": 17,
     "median_acct_z20": -0.0259,
-    "median_alpha20": -0.1818,
-    "alpha20_p25": -0.2766,
-    "alpha20_p75": -0.0306,
+    "median_alpha20": -0.1906,
+    "alpha20_p25": -0.2853,
+    "alpha20_p75": -0.0393,
     "share_above_benchmark": 0.1765
    },
    "MR": {
-    "reading_z": -0.2438,
+    "reading_z": -0.2437,
     "n_scored": 12,
     "median_acct_z20": -0.1809,
     "median_alpha20": 0.0629,
@@ -246,14 +246,14 @@
     "share_above_benchmark": 0.5833
    },
    "SC": {
-    "reading_z": 0.2163,
+    "reading_z": 0.2123,
     "n_scored": 4
    }
   }
  },
  "external_panel": {
   "label": "Hypothetical model accounts; descriptive; not investment performance, not a forecast, not a sizing instruction",
-  "date": "2026-11-26",
+  "date": "2026-11-27",
   "source": "Collective2 General API v4 (read-only)",
   "route": "daily",
   "commission_plan": 0,
@@ -302,35 +302,31 @@
   },
   "families": {
    "TB": {
-    "members": 6,
-    "z20": -0.048,
-    "percentile_2y": 36.7,
-    "date": "2026-11-26",
-    "days_with_ge5_members": 1279,
+    "members": 2,
+    "note": "fewer than 5 members on the as-of day",
+    "days_with_ge5_members": 1280,
     "first_day_ge5_members": "2022-01-03"
    },
    "MR": {
-    "members": 13,
-    "z20": -0.15,
-    "percentile_2y": 1.6,
-    "date": "2026-11-26",
-    "days_with_ge5_members": 1279,
+    "members": 11,
+    "z20": -0.096,
+    "percentile_2y": 8.3,
+    "date": "2026-11-27",
+    "days_with_ge5_members": 1281,
     "first_day_ge5_members": "2022-01-03"
    },
    "SC": {
-    "members": 11,
-    "z20": 0.053,
-    "percentile_2y": 74.4,
-    "date": "2026-11-26",
-    "days_with_ge5_members": 1279,
+    "members": 3,
+    "note": "fewer than 5 members on the as-of day",
+    "days_with_ge5_members": 1280,
     "first_day_ge5_members": "2022-01-03"
    },
    "ALL": {
-    "members": 40,
-    "z20": -0.113,
-    "percentile_2y": 8.1,
-    "date": "2026-11-26",
-    "days_with_ge5_members": 1279,
+    "members": 31,
+    "z20": -0.091,
+    "percentile_2y": 19.2,
+    "date": "2026-11-27",
+    "days_with_ge5_members": 1281,
     "first_day_ge5_members": "2022-01-03"
    }
   },
@@ -379,7 +375,7 @@
    }
   },
   "history_csv": "data/external_panel_history.csv",
-  "provisional_from": "2026-11-13",
+  "provisional_from": "2026-11-16",
   "provisional_weekdays": 10,
   "t1_external_update": {
    "run_date": "2026-11-18",
@@ -416,10 +412,10 @@
   },
   "revisions_csv": "data/external_panel_revisions.csv",
   "revision_check": {
-   "print_date": "2026-11-28",
-   "base_print": "2026-11-27",
-   "rows_revised": 0,
-   "oldest_revised_date": "",
+   "print_date": "2026-11-29",
+   "base_print": "2026-11-28",
+   "rows_revised": 6,
+   "oldest_revised_date": "2026-11-19",
    "rows_revised_before_window": 0,
    "t1_verdict_changed": 0,
    "entry_rule_met": 0,
