@@ -1,28 +1,28 @@
 {
  "schema": 1,
- "generated_et": "2026-12-04 22:29:55",
+ "generated_et": "2026-12-05 22:11:57",
  "note": "Health of the newest print. Dates are broker days (New York + 7 h; a day closes at 17:00 New York). Lags count broker weekdays behind the last closed broker day.",
  "last_print": {
-  "date": "2026-12-04",
-  "started_et": "2026-12-04 21:45:06",
-  "finished_et": "2026-12-04 22:29",
+  "date": "2026-12-05",
+  "started_et": "2026-12-05 21:45:05",
+  "finished_et": "2026-12-05 22:11",
   "status": "ok",
   "failed_step": null,
   "exit_code": 0,
   "steps": [
    {
     "step": "tick_feed",
-    "seconds": 1084,
+    "seconds": 1,
     "result": "ok"
    },
    {
     "step": "tick_sources",
-    "seconds": 4,
+    "seconds": 3,
     "result": "ok"
    },
    {
     "step": "layer2_refresh",
-    "seconds": 266,
+    "seconds": 267,
     "result": "ok"
    },
    {
@@ -32,7 +32,7 @@
    },
    {
     "step": "tickwalk",
-    "seconds": 649,
+    "seconds": 650,
     "result": "ok"
    },
    {
@@ -42,7 +42,7 @@
    },
    {
     "step": "registry",
-    "seconds": 9,
+    "seconds": 18,
     "result": "ok"
    },
    {
@@ -57,7 +57,7 @@
    },
    {
     "step": "c2_pull",
-    "seconds": 667,
+    "seconds": 663,
     "result": "ok"
    },
    {
@@ -83,182 +83,171 @@
   ],
   "consequence": null
  },
- "last_closed_broker_day": "2026-12-04",
+ "last_closed_broker_day": "2026-12-05",
  "published": {
-  "as_of": "2026-12-04 22:29",
-  "readings_through": "2026-12-03",
+  "as_of": "2026-12-05 22:11",
+  "readings_through": "2026-12-04",
   "scoreboard_through": "2026-12-04",
-  "market_layer_through": "2026-12-03",
-  "external_panel_as_of": "2026-12-03",
-  "provisional_from": "2026-11-20"
+  "market_layer_through": "2026-12-04",
+  "external_panel_as_of": "2026-12-04",
+  "provisional_from": "2026-11-23"
  },
  "lag_broker_days": {
-  "readings": 1,
+  "readings": 0,
   "scoreboard": 0,
-  "market_layer": 1
+  "market_layer": 0
  },
  "probe_completeness": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "n_symbols": 17,
   "of": 17,
   "complete": true,
-  "pending_days": [
-   {
-    "date": "2026-12-04",
-    "n_symbols": 12
-   }
-  ]
+  "pending_days": []
  },
  "tick_feed": {
-  "snapshot_through": "2026-12-03",
-  "snapshot_written_et": "2026-12-04T22:03:10",
+  "snapshot_through": "2026-12-05",
+  "snapshot_written_et": "2026-12-05T21:45:06",
   "symbols": {
    "AUDCAD": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": false
    },
    "AUDJPY": {
-    "through": "2026-12-04",
+    "through": "2026-12-05",
     "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "AUDNZD": {
-    "through": "2026-12-04",
+    "through": "2026-12-05",
     "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "AUDUSD": {
-    "through": "2026-12-04",
+    "through": "2026-12-05",
     "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "BTCUSD": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": false
    },
    "CADJPY": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": false
    },
    "CHFJPY": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": false
    },
    "ETHUSD": {
-    "through": "2026-12-04",
+    "through": "2026-12-05",
     "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "EURAUD": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": false
    },
    "EURCHF": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": false
    },
    "EURJPY": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": false
    },
    "EURUSD": {
-    "through": "2026-12-04",
+    "through": "2026-12-05",
     "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "GBPCHF": {
-    "through": "2026-12-04",
+    "through": "2026-12-05",
     "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "GBPJPY": {
-    "through": "2026-12-04",
+    "through": "2026-12-05",
     "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "GBPUSD": {
-    "through": "2026-12-04",
+    "through": "2026-12-05",
     "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "NZDJPY": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": false
    },
    "NZDUSD": {
-    "through": "2026-12-04",
+    "through": "2026-12-05",
     "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "RUSS2000": {
-    "through": "2026-12-04",
+    "through": "2026-12-05",
     "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "US30": {
-    "through": "2026-12-04",
+    "through": "2026-12-05",
     "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "US500": {
-    "through": "2026-12-04",
+    "through": "2026-12-05",
     "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "USDCAD": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "USDCHF": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "USDJPY": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "USTECH": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": true
    },
    "XAUUSD": {
-    "through": "2026-12-03",
-    "lag_broker_days": 1,
+    "through": "2026-12-05",
+    "lag_broker_days": 0,
     "in_probe_basket": true
    }
   },
   "symbols_lagging_over_2_broker_days": [],
   "last_feed_run": {
-   "as_of_et": "2026-12-04T21:45:06",
-   "through_target": "2026-12-04",
-   "commit_through": "2026-12-03"
+   "as_of_et": "2026-12-05T21:45:06",
+   "through_target": "2026-12-05",
+   "commit_through": "2026-12-05"
   }
  },
  "external_panel": {
-  "as_of": "2026-12-03",
-  "provisional_from": "2026-11-20",
+  "as_of": "2026-12-04",
+  "provisional_from": "2026-11-23",
   "alive_members": 268,
   "refreshed": 268,
   "stale_not_refreshed": 0,
-  "pull_finished_utc": "2026-12-05T03:29:50"
+  "pull_finished_utc": "2026-12-06T03:11:52"
  },
- "alerts": [
-  {
-   "event": "kill_line",
-   "family": "MR",
-   "detail": "SPRT kill count 1 -> 3 (11 active)"
-  }
- ]
+ "alerts": []
 }

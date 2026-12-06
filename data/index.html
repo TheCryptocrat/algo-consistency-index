@@ -1,0 +1,102 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>ACI data dictionary</title><style>body{margin:0;background:#fff;color:#16181d;font:15px/1.6 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}main{max-width:900px;margin:0 auto;padding:8px 18px 40px}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400}h1{font-size:28px;margin:10px 0 12px}h2{font-size:20px;margin:28px 0 8px}a{color:#0b6e99}table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{padding:6px 8px;border-bottom:1px solid #e3e3e3;text-align:left;vertical-align:top}th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#666}code{font:13px Menlo,ui-monospace,monospace;background:#f3f3f3;padding:0 3px}.brand{font:600 11px/1 Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#0b6e99;margin:24px 0 4px}</style></head><body><main><p class='brand'>Prismatic Algos · Algo Consistency Index</p><h1>ACI data dictionary</h1>
+<p>What every published file of the Algo Consistency Index holds, in what units, and when each day&#x27;s data is read. This page is generated from <code>data/README.md</code> with every print. How each number is computed, the validation record and every dated change are on the methodology page.</p>
+<h2>Files</h2>
+<table>
+<tr><th>File</th><th>What it holds</th><th>Updated</th></tr>
+<tr><td><code>aci_latest.json</code></td><td>The newest print: headline readings and percentiles, Scoreboard, market layer, benchmark-relative and external-panel blocks, validation record</td><td>every print</td></tr>
+<tr><td><code>aci_history.csv</code></td><td>One row per probe day from 2022-01-03: family readings, cost regime, market-layer drift, Scoreboard S, provenance flags</td><td>every print (see Revisions)</td></tr>
+<tr><td><code>status.json</code></td><td>Health of the newest print: steps, data edges, lags, completeness, alerts</td><td>every print, also when a print fails</td></tr>
+<tr><td><code>external_panel_history.csv</code></td><td>Collective2 external panel: daily standardised family return and member counts from 2022-01-03</td><td>every print</td></tr>
+<tr><td><code>external_panel_revisions.csv</code></td><td>One row per print from 2026-11-04: how far back the external panel&#x27;s history changed</td><td>every print</td></tr>
+<tr><td><code>aci_history_pre_2026-11-05.csv</code></td><td>The history as published before the revision of 2026-11-05</td><td>kept, never updated</td></tr>
+<tr><td><code>aci_history_pre_2026-11-29.csv</code></td><td>The history as published before the correction of 2026-11-29</td><td>kept, never updated</td></tr>
+<tr><td><code>README.md</code>, <code>index.html</code></td><td>This dictionary</td><td>with every print</td></tr>
+</table>
+<p>Every earlier version of every file is in the public repository&#x27;s history: each print is one commit.</p>
+<h2>When a day is read (the information boundary)</h2>
+<ul>
+<li><b>Broker day.</b> Every date is a broker day: New York time plus 7 hours, so a day closes at 17:00 New York. The history has weekday rows only.</li>
+<li><b>The print</b> starts at 21:45 New York every day, weekends included, and is usually published within the hour. <code>status.json</code> gives its start and end (<code>last_print</code>).</li>
+<li><b>The newest probe reading</b> (<code>readings_through</code>) is the last broker day on which all 17 probe symbols have ticks through the day&#x27;s close. When the datafeed holds every symbol&#x27;s last hour by 21:45 that is the print&#x27;s own day; otherwise it is the day before, or earlier, and the missing day appears at a later print. On the prints from 2026-11-19 to 2026-12-03 the newest reading was the print&#x27;s own broker day on 10 of 15 prints, one day behind on 4 and two days behind on 1. Each print&#x27;s lag is in <code>status.json</code> (<code>lag_broker_days</code>), and days already computed on part of the basket are listed in <code>aci_latest.json</code> (<code>probe_index.pending_days</code>) until the rest arrives.</li>
+<li><b>A published probe row is final.</b> A probe reading or cost value, once published, does not change when later data arrive (checked at 37 cut-off dates; methodology change log of 2026-11-29). The exceptions are dated data corrections and revisions, each with its size in the change log.</li>
+<li><b>The newest market-layer row is provisional.</b> The drift columns of the newest day use breakout and mean-reversion follow-through over the next 12 hours, which the next broker day completes, so the newest row&#x27;s <code>drift</code>, <code>drift_TB</code>, <code>drift_MR</code> and their 17-symbol twins change at the next print. Older rows do not.</li>
+<li><b>The Scoreboard</b> uses closed broker days of the live accounts only; a trailing day on which too few accounts have reported is left out (<code>scoreboard.trailing_sparse_days_dropped</code>), and past rows can change when the account data source revises a past day.</li>
+<li><b>The external panel&#x27;s</b> history has weekday rows only (weekend equity changes compound into Monday); its last day is the last closed panel day with at least 5 members; panel label day D closes at 17:00 New York on D+1, and the last 10 weekdays are provisional (<code>external_panel.provisional_from</code>).</li>
+</ul>
+<h2>Tick sources</h2>
+<ul>
+<li>The probes and the market layer are computed from the ticks of 25 symbols; the probe basket is 17 of them.</li>
+<li>Up to 23:59:59 UTC on 30 November 2026 (1 December for the four US index CFDs, bitcoin, ether, CADJPY and CHFJPY) the ticks come from hand exports from Tick Data Suite, read up to a recorded point that is checked against a checksum every night. After that point they come from the Dukascopy datafeed, fetched three times a day. A later export replaces feed days only through a dated, measured revision in the methodology change log.</li>
+<li>From the 2026-12-04 print the feed is kept in the exports&#x27; convention: a tick whose bid and ask both equal the previous tick&#x27;s is left out unless it is the first tick of its broker-clock minute. Checked on 710 of 710 complete November symbol-days: identical tick for tick.</li>
+<li>Bitcoin and ether are stamped an hour apart by the two sources on the US clock-change Sundays (the export&#x27;s clock changes at 00:00 UTC, the feed&#x27;s at 02:00 New York). The next such Sunday is 2027-03-14; it matters only if an export covering it replaces feed days.</li>
+<li>The datafeed is often one to two broker days behind on some symbols because the source throttles requests; <code>status.json</code> shows each symbol&#x27;s last day (<code>tick_feed.symbols</code>).</li>
+</ul>
+<h2>aci_history.csv</h2>
+<p>One row per weekday from 2022-01-03 through the newest complete day. Values are rounded to 4 decimals; an empty cell means no value that day.</p>
+<table>
+<tr><th>Column</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td><code>date</code></td><td>Broker day</td><td>YYYY-MM-DD</td></tr>
+<tr><td><code>probe_TB</code>, <code>probe_MR</code>, <code>probe_SC</code></td><td>Family probe index: the mean over the family&#x27;s legs (recipe × symbol × side) of the two-year z-score of the leg&#x27;s 20-day R per trade minus the random control&#x27;s R per trade in the same exit geometry; hypothetical, costs included</td><td>z</td></tr>
+<tr><td><code>cost_regime</code></td><td>20-day mean cost of a random-control trade (published spread, raw-spread excess and commission) over its ATR-sized risk</td><td>R per trade</td></tr>
+<tr><td><code>drift</code></td><td>Regime Drift: Mahalanobis distance of the 10-day mean of 14 standardised market-state features from their 2021–2024 reference, per symbol, averaged over the 25 market-layer symbols</td><td>distance</td></tr>
+<tr><td><code>drift_TB</code>, <code>drift_MR</code>, <code>drift_SC</code></td><td>The same distance over each family&#x27;s own subset of the features, on the 25-symbol average</td><td>distance</td></tr>
+<tr><td><code>drift17</code>, <code>drift_TB17</code>, <code>drift_MR17</code>, <code>drift_SC17</code></td><td>The same four on the 17 probe symbols (the panel before 2026-10-27, kept for the live record)</td><td>distance</td></tr>
+<tr><td><code>scoreboard_S_TB</code>, <code>scoreboard_S_MR</code>, <code>scoreboard_S_SC</code></td><td>Scoreboard S: percentile of the family&#x27;s momentum M (the live accounts&#x27; 20-day mean standardised return over its block-bootstrap standard error) within the family&#x27;s own history; empty on days the Scoreboard does not show (fewer than 5 active accounts, or an account day not yet complete)</td><td>0–100</td></tr>
+<tr><td><code>probe_n_symbols</code></td><td>Probe symbols with a reading that day</td><td>count, of 17</td></tr>
+<tr><td><code>probe_complete</code></td><td>1 when every probe symbol has a reading for every leg that day, else 0</td><td>flag</td></tr>
+</table>
+<p><b>Rows with <code>probe_complete</code> = 0.</b> 233 rows, all before 2026-11-05: 220 in 2022, while the basket was building its two-year history (183 days on 15 symbols, 23 on 16, 14 on 11 to 14), and 13 later rows on exchange holidays and short days (2024-12-25 and 2025-12-25 rest on ether alone) and on 2026-10-19 and 2026-10-21 (16 symbols, no GBPCHF ticks). They are published as computed and marked with hollow points on the chart. From the 2026-11-05 row a family reading is published only for a complete day, so every later row has <code>probe_complete</code> = 1.</p>
+<h2>Revisions</h2>
+<ul>
+<li><b>Probe and cost columns:</b> final once published, except dated data corrections and revisions (methodology change log). The history as it stood before the two largest is kept in the <code>aci_history_pre_*.csv</code> files.</li>
+<li><b>Market-layer columns:</b> the newest row is provisional (above). A data revision of the ticks moves the drift of the days it covers; each is dated in the change log.</li>
+<li><b>Scoreboard columns:</b> can change on past rows when the live-account source revises a past day.</li>
+<li><b>External panel:</b> the last 10 weekdays are provisional. Every revision is logged in <code>external_panel_revisions.csv</code>. A revision older than that window that moves a family&#x27;s 20-day z by 0.05 or more, or changes a T1-external verdict, gets a dated change-log entry.</li>
+</ul>
+<h2>aci_latest.json</h2>
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>methodology_version</code>, <code>live_since</code></td><td>Methodology version; date of the first live print</td></tr>
+<tr><td><code>as_of</code></td><td>When this print was built (New York time)</td></tr>
+<tr><td><code>status</code></td><td><code>live</code></td></tr>
+<tr><td><code>readings_through</code>, <code>scoreboard_through</code></td><td>Broker day of the headline probe readings; last broker day of the Scoreboard</td></tr>
+<tr><td><code>public_url</code></td><td>The page</td></tr>
+<tr><td><code>probe_index</code></td><td>Headline probe readings. <code>date</code>; <code>families.TB</code>, <code>.MR</code>, <code>.SC</code> with <code>reading_z</code> (z, 3 decimals), <code>percentile_2y</code> (share of the last 504 readings, the day&#x27;s own included, that lie strictly below the day&#x27;s reading, in %), <code>legs</code>, <code>trades_20d</code> and, for MR, a <code>caveat</code>; <code>cost_regime_R_per_trade</code>; <code>symbols</code> and <code>n_symbols</code> (basket and symbols with a reading), <code>complete</code>, <code>complete_rule</code>, <code>pending_days</code>, <code>reading_variant</code>, <code>label</code></td></tr>
+<tr><td><code>scoreboard</code></td><td>Live production accounts by family (coincident and lagging): <code>n_active</code>; <code>breadth</code> (share of active accounts with a positive net result over the last 5 business days); <code>mom_mean_z</code>, <code>mom_se</code> and <code>M</code> (20-day mean standardised return, its block-bootstrap standard error, and their ratio); <code>S</code> (percentile of M in the family&#x27;s own history); <code>dd_load</code> (median across active accounts of the realised drawdown from peak, in units of a 20 % drawdown budget); <code>kill_count</code>, <code>kill_share</code> (accounts past their SPRT kill line); <code>accounts</code>, <code>date</code>, <code>S_history_days</code> and <code>S_note</code> (the history S is ranked in); also <code>headline_S</code>, <code>membership</code>, <code>tiers</code>, <code>trailing_sparse_days_dropped</code>, <code>dd_budget_placeholder</code> (true: the 20 % budget is a placeholder, not each account&#x27;s own) and <code>sprt_calibration_fallback_accounts</code> (accounts whose kill line is calibrated on their own first 100 trades because no validation win rate and reward-to-risk is on record). A family with fewer than 5 active accounts is not shown</td></tr>
+<tr><td><code>pattern_integrity</code></td><td>Market layer (descriptive): <code>reading_date</code>, <code>data_through</code> per symbol, <code>symbols</code>, <code>universe</code>, <code>features_z</code> (25-symbol mean z of each of the 14 features), <code>drift</code> and <code>drift_pct_vs_ref</code> (percentile against 2021–2024), <code>family_drift</code> and <code>family_drift_pct_vs_ref</code>, <code>what_moved</code> (three sentences), <code>weighting</code> (equal)</td></tr>
+<tr><td><code>nowcast</code>, <code>multipliers</code></td><td>Not published (<code>published</code> is false), with the reason</td></tr>
+<tr><td><code>validation</code></td><td>One line per pre-registered test; the full table is on the methodology page</td></tr>
+<tr><td><code>benchmark_relative</code></td><td>alpha20 by family (descriptive): <code>reading_z</code>, <code>n_scored</code>, and with 5 or more accounts <code>median_acct_z20</code>, <code>median_alpha20</code>, <code>alpha20_p25</code>, <code>alpha20_p75</code>, <code>share_above_benchmark</code>; <code>date</code>, <code>definition</code>, <code>beta</code> (1.0, fixed) and <code>beta_fitted</code> (false), <code>window_business_days</code>, <code>min_days_active</code>, <code>label</code>, <code>note</code></td></tr>
+<tr><td><code>external_panel</code></td><td>Collective2 panel (descriptive, hypothetical model accounts): <code>date</code>, <code>members</code>, <code>families.TB/MR/SC/ALL</code> (<code>members</code>, <code>z20</code>, <code>percentile_2y</code>, or a <code>note</code>; <code>days_with_ge5_members</code>, <code>first_day_ge5_members</code>), <code>source</code>, <code>route</code> (daily equity), <code>commission_plan</code> (0 = the default plan), <code>embargo_days</code> (none), <code>label</code>, <code>note</code>, <code>definition</code>, <code>t1_external</code> (the pre-registered run: verdict, rho, interval, twin, shuffle 95th percentile, blocks, power) and <code>t1_external_update</code>, <code>attrition</code>, <code>tag_agreement</code>, <code>sensitivity_cohort2022</code>, <code>provisional_from</code> and <code>provisional_weekdays</code>, <code>revision_check</code>, <code>history_csv</code>, <code>revisions_csv</code></td></tr>
+<tr><td><code>disclaimer</code></td><td>Not investment advice</td></tr>
+</table>
+<h2>status.json</h2>
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>generated_et</code></td><td>When the file was written (New York time)</td></tr>
+<tr><td><code>last_print</code></td><td><code>date</code>, <code>started_et</code>, <code>finished_et</code>, <code>status</code> (ok or failed), <code>failed_step</code>, <code>exit_code</code>, <code>steps</code> (name, seconds, result), <code>consequence</code></td></tr>
+<tr><td><code>last_closed_broker_day</code></td><td>The broker date most recently closed (17:00 New York) when the print ran</td></tr>
+<tr><td><code>published</code></td><td>Edges of the numbers on the page: <code>as_of</code>, <code>readings_through</code>, <code>scoreboard_through</code>, <code>market_layer_through</code>, <code>external_panel_as_of</code>, <code>provisional_from</code>. After a failed print these are the previous print&#x27;s</td></tr>
+<tr><td><code>lag_broker_days</code></td><td><code>readings</code>, <code>scoreboard</code>, <code>market_layer</code>: broker weekdays behind <code>last_closed_broker_day</code></td></tr>
+<tr><td><code>probe_completeness</code></td><td><code>date</code>, <code>n_symbols</code>, <code>of</code>, <code>complete</code>, <code>pending_days</code></td></tr>
+<tr><td><code>tick_feed</code></td><td><code>snapshot_through</code>, <code>snapshot_written_et</code>, per symbol <code>through</code>, <code>lag_broker_days</code>, <code>in_probe_basket</code>; <code>symbols_lagging_over_2_broker_days</code>; <code>last_feed_run</code></td></tr>
+<tr><td><code>external_panel</code></td><td><code>as_of</code>, <code>provisional_from</code>, <code>alive_members</code>, <code>refreshed</code>, <code>stale_not_refreshed</code>, <code>pull_finished_utc</code></td></tr>
+<tr><td><code>alerts</code></td><td>This print&#x27;s alert events (<code>event</code>, <code>family</code>, <code>detail</code>)</td></tr>
+</table>
+<h2>external_panel_history.csv</h2>
+<table>
+<tr><th>Column</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td><code>date</code></td><td>Panel label day (closes 17:00 New York on the next day)</td><td>YYYY-MM-DD</td></tr>
+<tr><td><code>TB</code>, <code>MR</code>, <code>SC</code>, <code>ALL</code></td><td>Equal-weight mean of the members&#x27; standardised daily return (each strategy&#x27;s return over its own trailing 120-day standard deviation, clipped at ±6); empty with fewer than 5 members</td><td>z</td></tr>
+<tr><td><code>n_TB</code>, <code>n_MR</code>, <code>n_SC</code>, <code>n_ALL</code></td><td>Members with a return that day</td><td>count</td></tr>
+</table>
+<h2>external_panel_revisions.csv</h2>
+<p>One row per print: <code>print_date</code>, <code>print_time</code>, <code>base_print</code> (the print compared with); row counts (<code>rows_old</code>, <code>rows_new</code>, <code>rows_added</code>, <code>rows_removed</code>, <code>rows_revised</code>, <code>rows_member_count_changed</code>) and <code>oldest_revised_date</code>; the largest change of a daily family value (<code>max_abs_change_TB</code>, <code>max_abs_change_MR</code>, <code>max_abs_change_SC</code>, <code>max_abs_change_ALL</code>); the provisional window (<code>provisional_from</code>, <code>window_published</code>) and <code>rows_revised_before_window</code>; the largest move of each family&#x27;s 20-day z, in all and from rows older than the window (<code>max_abs_z20_change_*</code>, <code>max_abs_z20_change_from_older_rows_*</code>); <code>t1_verdict_changed</code>, <code>entry_rule_met</code> and <code>method_entry</code> (1 when a dated change-log entry was written).</p>
+<h2>Not published</h2>
+<p>Account-level data, account logins, strategy names and ids, trade lists and tick data.</p>
+<h2>Conventions</h2>
+<ul>
+<li>z: standard deviations. R: profit or loss in multiples of a trade&#x27;s initial risk. Percentiles in %.</li>
+<li>Probe results are hypothetical: frozen textbook recipes replayed on historical ticks with published costs. They are not investment performance.</li>
+<li>Nothing here is a forecast or a sizing instruction; the validation record says why.</li>
+</ul><p><a href='../index.html'>Back to the index</a> · <a href='../methodology.html'>Methodology</a></p></main></body></html>
