@@ -1,7 +1,7 @@
 {
  "methodology_version": "0.2",
  "live_since": "2026-10-26",
- "as_of": "2026-12-05 22:11",
+ "as_of": "2026-12-06 22:11",
  "status": "live",
  "readings_through": "2026-12-04",
  "scoreboard_through": "2026-12-04",
@@ -40,7 +40,7 @@
  },
  "scoreboard": {
   "label": "Coincident; live production accounts; lagging by construction",
-  "as_of": "2026-12-05 22:00",
+  "as_of": "2026-12-06 22:00",
   "data_through": "2026-12-04",
   "tiers": [
    "P1"
@@ -100,7 +100,7 @@
  },
  "pattern_integrity": {
   "label": "Leading candidate features; descriptive until T2 passes",
-  "as_of": "2026-12-05 21:49",
+  "as_of": "2026-12-06 21:49",
   "reading_date": "2026-12-04",
   "data_through": {
    "XAUUSD": "2026-12-04",
@@ -118,10 +118,10 @@
    "USDCAD": "2026-12-04",
    "GBPCHF": "2026-12-04",
    "RUSS2000": "2026-12-04",
-   "ETHUSD": "2026-12-05",
+   "ETHUSD": "2026-12-06",
    "GBPUSD": "2026-12-04",
    "EURJPY": "2026-12-04",
-   "BTCUSD": "2026-12-05",
+   "BTCUSD": "2026-12-06",
    "EURCHF": "2026-12-04",
    "CADJPY": "2026-12-04",
    "CHFJPY": "2026-12-04",
@@ -309,9 +309,9 @@
     "first_day_ge5_members": "2022-01-03"
    },
    "MR": {
-    "members": 17,
-    "z20": -0.166,
-    "percentile_2y": 0.6,
+    "members": 19,
+    "z20": -0.172,
+    "percentile_2y": 0.4,
     "date": "2026-12-04",
     "days_with_ge5_members": 1286,
     "first_day_ge5_members": "2022-01-03"
@@ -325,9 +325,9 @@
     "first_day_ge5_members": "2022-01-03"
    },
    "ALL": {
-    "members": 49,
-    "z20": -0.131,
-    "percentile_2y": 2.8,
+    "members": 52,
+    "z20": -0.132,
+    "percentile_2y": 2.4,
     "date": "2026-12-04",
     "days_with_ge5_members": 1286,
     "first_day_ge5_members": "2022-01-03"
@@ -415,10 +415,10 @@
   },
   "revisions_csv": "data/external_panel_revisions.csv",
   "revision_check": {
-   "print_date": "2026-12-05",
-   "base_print": "2026-12-04",
+   "print_date": "2026-12-06",
+   "base_print": "2026-12-05",
    "rows_revised": 6,
-   "oldest_revised_date": "2026-11-25",
+   "oldest_revised_date": "2026-11-27",
    "rows_revised_before_window": 0,
    "t1_verdict_changed": 0,
    "entry_rule_met": 0,
