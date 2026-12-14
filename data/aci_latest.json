@@ -1,7 +1,7 @@
 {
  "methodology_version": "0.2",
  "live_since": "2026-10-26",
- "as_of": "2026-12-12 22:22",
+ "as_of": "2026-12-13 22:22",
  "status": "live",
  "readings_through": "2026-12-11",
  "scoreboard_through": "2026-12-11",
@@ -40,7 +40,7 @@
  },
  "scoreboard": {
   "label": "Coincident; live production accounts; lagging by construction",
-  "as_of": "2026-12-12 22:11",
+  "as_of": "2026-12-13 22:11",
   "data_through": "2026-12-11",
   "tiers": [
    "P1"
@@ -100,7 +100,7 @@
  },
  "pattern_integrity": {
   "label": "Leading candidate features; descriptive until T2 passes",
-  "as_of": "2026-12-12 21:59",
+  "as_of": "2026-12-13 21:59",
   "reading_date": "2026-12-11",
   "data_through": {
    "XAUUSD": "2026-12-11",
@@ -118,10 +118,10 @@
    "USDCAD": "2026-12-11",
    "GBPCHF": "2026-12-11",
    "RUSS2000": "2026-12-11",
-   "ETHUSD": "2026-12-12",
+   "ETHUSD": "2026-12-13",
    "GBPUSD": "2026-12-11",
    "EURJPY": "2026-12-11",
-   "BTCUSD": "2026-12-12",
+   "BTCUSD": "2026-12-13",
    "EURCHF": "2026-12-11",
    "CADJPY": "2026-12-11",
    "CHFJPY": "2026-12-11",
@@ -304,15 +304,15 @@
   "families": {
    "TB": {
     "members": 5,
-    "z20": -0.109,
-    "percentile_2y": 11.3,
+    "z20": -0.113,
+    "percentile_2y": 10.9,
     "date": "2026-12-11",
     "days_with_ge5_members": 1291,
     "first_day_ge5_members": "2022-01-03"
    },
    "MR": {
-    "members": 16,
-    "z20": -0.216,
+    "members": 18,
+    "z20": -0.21,
     "percentile_2y": 0.2,
     "date": "2026-12-11",
     "days_with_ge5_members": 1291,
@@ -320,15 +320,15 @@
    },
    "SC": {
     "members": 6,
-    "z20": -0.124,
-    "percentile_2y": 7.7,
+    "z20": -0.116,
+    "percentile_2y": 9.5,
     "date": "2026-12-11",
     "days_with_ge5_members": 1291,
     "first_day_ge5_members": "2022-01-03"
    },
    "ALL": {
-    "members": 45,
-    "z20": -0.201,
+    "members": 49,
+    "z20": -0.194,
     "percentile_2y": 0.0,
     "date": "2026-12-11",
     "days_with_ge5_members": 1291,
@@ -417,18 +417,18 @@
   },
   "revisions_csv": "data/external_panel_revisions.csv",
   "revision_check": {
-   "print_date": "2026-12-12",
-   "base_print": "2026-12-11",
-   "rows_revised": 53,
-   "oldest_revised_date": "2026-01-19",
-   "rows_revised_before_window": 47,
+   "print_date": "2026-12-13",
+   "base_print": "2026-12-12",
+   "rows_revised": 12,
+   "oldest_revised_date": "2026-11-26",
+   "rows_revised_before_window": 2,
    "t1_verdict_changed": 0,
    "entry_rule_met": 0,
    "max_abs_z20_change_from_older_rows": {
     "TB": 0.0,
     "MR": 0.0,
-    "SC": 0.0,
-    "ALL": 0.0001
+    "SC": 0.001,
+    "ALL": 0.0
    },
    "bar": 0.05
   }
