@@ -1,7 +1,7 @@
 {
  "methodology_version": "0.2",
  "live_since": "2026-10-26",
- "as_of": "2026-12-13 22:22",
+ "as_of": "2026-12-14 22:42",
  "status": "live",
  "readings_through": "2026-12-11",
  "scoreboard_through": "2026-12-11",
@@ -13,7 +13,12 @@
   "n_symbols": 17,
   "complete": true,
   "complete_rule": "A family reading is published only for a day on which all 17 probe symbols have a reading for every leg (from the 2026-11-19 print, applied from the 2026-11-05 row; earlier rows stay as published). The history CSV carries probe_n_symbols and probe_complete for every row.",
-  "pending_days": [],
+  "pending_days": [
+   {
+    "date": "2026-12-14",
+    "n_symbols": 10
+   }
+  ],
   "label": "Hypothetical probe results on historical ticks with published costs; not investment performance",
   "families": {
    "TB": {
@@ -40,7 +45,7 @@
  },
  "scoreboard": {
   "label": "Coincident; live production accounts; lagging by construction",
-  "as_of": "2026-12-13 22:11",
+  "as_of": "2026-12-14 22:30",
   "data_through": "2026-12-11",
   "tiers": [
    "P1"
@@ -100,26 +105,26 @@
  },
  "pattern_integrity": {
   "label": "Leading candidate features; descriptive until T2 passes",
-  "as_of": "2026-12-13 21:59",
+  "as_of": "2026-12-14 22:18",
   "reading_date": "2026-12-11",
   "data_through": {
    "XAUUSD": "2026-12-11",
    "US500": "2026-12-11",
-   "EURUSD": "2026-12-11",
+   "EURUSD": "2026-12-14",
    "USDJPY": "2026-12-11",
-   "AUDUSD": "2026-12-11",
-   "AUDJPY": "2026-12-11",
-   "GBPJPY": "2026-12-11",
+   "AUDUSD": "2026-12-14",
+   "AUDJPY": "2026-12-14",
+   "GBPJPY": "2026-12-14",
    "US30": "2026-12-11",
    "USDCHF": "2026-12-11",
    "USTECH": "2026-12-11",
-   "AUDNZD": "2026-12-11",
-   "NZDUSD": "2026-12-11",
+   "AUDNZD": "2026-12-14",
+   "NZDUSD": "2026-12-14",
    "USDCAD": "2026-12-11",
-   "GBPCHF": "2026-12-11",
-   "RUSS2000": "2026-12-11",
-   "ETHUSD": "2026-12-13",
-   "GBPUSD": "2026-12-11",
+   "GBPCHF": "2026-12-14",
+   "RUSS2000": "2026-12-14",
+   "ETHUSD": "2026-12-14",
+   "GBPUSD": "2026-12-14",
    "EURJPY": "2026-12-11",
    "BTCUSD": "2026-12-13",
    "EURCHF": "2026-12-11",
@@ -167,29 +172,29 @@
    "er20": 0.367,
    "ac15_5d": -0.082,
    "vr5": -0.371,
-   "bo_follow": 0.053,
-   "mr_hit": -0.075,
+   "bo_follow": 0.033,
+   "mr_hit": -0.097,
    "sess_fid": 0.052,
    "hl_time_dev": -0.111,
    "spread_rel": 0.167,
    "tick_rel": 1.378
   },
-  "drift": 4.377,
+  "drift": 4.378,
   "drift_pct_vs_ref": 90.8,
   "family_drift": {
-   "TB": 3.033,
-   "MR": 3.206,
+   "TB": 3.032,
+   "MR": 3.205,
    "SC": 3.364
   },
   "family_drift_pct_vs_ref": {
-   "TB": 61.4,
+   "TB": 61.2,
    "MR": 63.1,
    "SC": 84.0
   },
   "what_moved": [
    "The spread vs its 60-day median rose 0.8 sd over five days to the 60th percentile of 2021-2024 (weighs on TB, MR, SC).",
    "The M15 return autocorrelation rose 0.4 sd over five days to the 43rd percentile of 2021-2024 (favours TB; weighs on MR).",
-   "The breakout follow-through rate fell 0.3 sd over five days to the 58th percentile of 2021-2024 (favours MR; weighs on TB)."
+   "The breakout follow-through rate fell 0.3 sd over five days to the 55th percentile of 2021-2024 (favours MR; weighs on TB)."
   ]
  },
  "nowcast": {
@@ -303,33 +308,33 @@
   },
   "families": {
    "TB": {
-    "members": 5,
-    "z20": -0.113,
-    "percentile_2y": 10.9,
+    "members": 9,
+    "z20": -0.006,
+    "percentile_2y": 56.0,
     "date": "2026-12-11",
     "days_with_ge5_members": 1291,
     "first_day_ge5_members": "2022-01-03"
    },
    "MR": {
-    "members": 18,
-    "z20": -0.21,
+    "members": 23,
+    "z20": -0.209,
     "percentile_2y": 0.2,
     "date": "2026-12-11",
     "days_with_ge5_members": 1291,
     "first_day_ge5_members": "2022-01-03"
    },
    "SC": {
-    "members": 6,
-    "z20": -0.116,
-    "percentile_2y": 9.5,
+    "members": 12,
+    "z20": -0.118,
+    "percentile_2y": 9.1,
     "date": "2026-12-11",
     "days_with_ge5_members": 1291,
     "first_day_ge5_members": "2022-01-03"
    },
    "ALL": {
-    "members": 49,
-    "z20": -0.194,
-    "percentile_2y": 0.0,
+    "members": 83,
+    "z20": -0.174,
+    "percentile_2y": 0.4,
     "date": "2026-12-11",
     "days_with_ge5_members": 1291,
     "first_day_ge5_members": "2022-01-03"
@@ -417,8 +422,8 @@
   },
   "revisions_csv": "data/external_panel_revisions.csv",
   "revision_check": {
-   "print_date": "2026-12-13",
-   "base_print": "2026-12-12",
+   "print_date": "2026-12-14",
+   "base_print": "2026-12-13",
    "rows_revised": 12,
    "oldest_revised_date": "2026-11-26",
    "rows_revised_before_window": 2,
