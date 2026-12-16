@@ -1,13 +1,13 @@
 {
  "methodology_version": "0.2",
  "live_since": "2026-10-26",
- "as_of": "2026-12-14 22:42",
+ "as_of": "2026-12-15 22:47",
  "status": "live",
- "readings_through": "2026-12-11",
- "scoreboard_through": "2026-12-11",
+ "readings_through": "2026-12-14",
+ "scoreboard_through": "2026-12-15",
  "public_url": "https://thecryptocrat.github.io/algo-consistency-index/",
  "probe_index": {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "reading_variant": "pertrade",
   "symbols": 17,
   "n_symbols": 17,
@@ -15,38 +15,38 @@
   "complete_rule": "A family reading is published only for a day on which all 17 probe symbols have a reading for every leg (from the 2026-11-19 print, applied from the 2026-11-05 row; earlier rows stay as published). The history CSV carries probe_n_symbols and probe_complete for every row.",
   "pending_days": [
    {
-    "date": "2026-12-14",
-    "n_symbols": 10
+    "date": "2026-12-15",
+    "n_symbols": 11
    }
   ],
   "label": "Hypothetical probe results on historical ticks with published costs; not investment performance",
   "families": {
    "TB": {
-    "reading_z": 0.216,
+    "reading_z": 0.215,
     "percentile_2y": 98.8,
     "legs": 170,
-    "trades_20d": 4067
+    "trades_20d": 4080
    },
    "MR": {
-    "reading_z": -0.002,
-    "percentile_2y": 55.0,
+    "reading_z": 0.031,
+    "percentile_2y": 63.5,
     "legs": 136,
-    "trades_20d": 4137,
+    "trades_20d": 4164,
     "caveat": "Does not represent the library mean-reversion family; descriptive (audit 2026-10-28, rule 4: the probes track neither the library nor the live MR panel; the reading is kept as v0.2)"
    },
    "SC": {
-    "reading_z": 0.293,
-    "percentile_2y": 96.2,
+    "reading_z": 0.319,
+    "percentile_2y": 97.4,
     "legs": 102,
-    "trades_20d": 1010
+    "trades_20d": 1011
    }
   },
-  "cost_regime_R_per_trade": 0.2268
+  "cost_regime_R_per_trade": 0.2312
  },
  "scoreboard": {
   "label": "Coincident; live production accounts; lagging by construction",
-  "as_of": "2026-12-14 22:30",
-  "data_through": "2026-12-11",
+  "as_of": "2026-12-15 22:30",
+  "data_through": "2026-12-15",
   "tiers": [
    "P1"
   ],
@@ -57,32 +57,32 @@
   "families": {
    "TB": {
     "n_active": 14.0,
-    "breadth": 0.3571,
-    "mom_mean_z": 0.0279,
-    "mom_se": 0.0895,
-    "M": 0.3112,
-    "S": 78.8079,
-    "dd_load": 0.209,
+    "breadth": 0.2857,
+    "mom_mean_z": 0.0238,
+    "mom_se": 0.0871,
+    "M": 0.273,
+    "S": 77.1242,
+    "dd_load": 0.2109,
     "kill_count": 0.0,
     "kill_share": 0.0,
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "accounts": 30,
-    "S_history_days": 152,
+    "S_history_days": 154,
     "S_note": "percentile over the family's own M history (expanding, spec: trailing 2 years once available)"
    },
    "MR": {
-    "n_active": 8.0,
-    "breadth": 0.5,
-    "mom_mean_z": -0.1268,
-    "mom_se": 0.059,
-    "M": -2.1503,
-    "S": 7.947,
-    "dd_load": 0.7264,
-    "kill_count": 2.0,
-    "kill_share": 0.25,
-    "date": "2026-12-11",
+    "n_active": 9.0,
+    "breadth": 0.6667,
+    "mom_mean_z": -0.0829,
+    "mom_se": 0.0594,
+    "M": -1.3954,
+    "S": 28.2895,
+    "dd_load": 0.7166,
+    "kill_count": 3.0,
+    "kill_share": 0.3333,
+    "date": "2026-12-15",
     "accounts": 28,
-    "S_history_days": 303,
+    "S_history_days": 305,
     "S_note": "percentile over the family's own M history (expanding, spec: trailing 2 years once available)"
    },
    "SC": {
@@ -101,38 +101,38 @@
     "S_note": "percentile over the family's own M history (expanding, spec: trailing 2 years once available)"
    }
   },
-  "headline_S": 58.07
+  "headline_S": 64.29
  },
  "pattern_integrity": {
   "label": "Leading candidate features; descriptive until T2 passes",
-  "as_of": "2026-12-14 22:18",
-  "reading_date": "2026-12-11",
+  "as_of": "2026-12-15 22:18",
+  "reading_date": "2026-12-14",
   "data_through": {
-   "XAUUSD": "2026-12-11",
-   "US500": "2026-12-11",
-   "EURUSD": "2026-12-14",
-   "USDJPY": "2026-12-11",
-   "AUDUSD": "2026-12-14",
-   "AUDJPY": "2026-12-14",
-   "GBPJPY": "2026-12-14",
-   "US30": "2026-12-11",
-   "USDCHF": "2026-12-11",
-   "USTECH": "2026-12-11",
-   "AUDNZD": "2026-12-14",
-   "NZDUSD": "2026-12-14",
-   "USDCAD": "2026-12-11",
-   "GBPCHF": "2026-12-14",
-   "RUSS2000": "2026-12-14",
-   "ETHUSD": "2026-12-14",
-   "GBPUSD": "2026-12-14",
-   "EURJPY": "2026-12-11",
-   "BTCUSD": "2026-12-13",
-   "EURCHF": "2026-12-11",
-   "CADJPY": "2026-12-11",
-   "CHFJPY": "2026-12-11",
-   "AUDCAD": "2026-12-11",
-   "NZDJPY": "2026-12-11",
-   "EURAUD": "2026-12-11"
+   "XAUUSD": "2026-12-14",
+   "US500": "2026-12-14",
+   "EURUSD": "2026-12-15",
+   "USDJPY": "2026-12-14",
+   "AUDUSD": "2026-12-15",
+   "AUDJPY": "2026-12-15",
+   "GBPJPY": "2026-12-15",
+   "US30": "2026-12-15",
+   "USDCHF": "2026-12-14",
+   "USTECH": "2026-12-14",
+   "AUDNZD": "2026-12-15",
+   "NZDUSD": "2026-12-15",
+   "USDCAD": "2026-12-14",
+   "GBPCHF": "2026-12-15",
+   "RUSS2000": "2026-12-15",
+   "ETHUSD": "2026-12-15",
+   "GBPUSD": "2026-12-15",
+   "EURJPY": "2026-12-14",
+   "BTCUSD": "2026-12-14",
+   "EURCHF": "2026-12-14",
+   "CADJPY": "2026-12-14",
+   "CHFJPY": "2026-12-14",
+   "AUDCAD": "2026-12-14",
+   "NZDJPY": "2026-12-14",
+   "EURAUD": "2026-12-14"
   },
   "symbols": [
    "XAUUSD",
@@ -164,37 +164,37 @@
   "universe": 25,
   "weighting": "equal (exposure weights pending)",
   "features_z": {
-   "vol_ratio": 0.784,
-   "vol_of_vol": 0.208,
-   "gap_atr": -0.345,
-   "range_atr": 0.066,
-   "er10": 0.235,
-   "er20": 0.367,
-   "ac15_5d": -0.082,
-   "vr5": -0.371,
-   "bo_follow": 0.033,
-   "mr_hit": -0.097,
-   "sess_fid": 0.052,
-   "hl_time_dev": -0.111,
-   "spread_rel": 0.167,
-   "tick_rel": 1.378
+   "vol_ratio": 0.685,
+   "vol_of_vol": 0.237,
+   "gap_atr": 1.129,
+   "range_atr": 0.008,
+   "er10": 0.225,
+   "er20": 0.437,
+   "ac15_5d": -0.249,
+   "vr5": -0.439,
+   "bo_follow": -0.048,
+   "mr_hit": -0.286,
+   "sess_fid": -0.008,
+   "hl_time_dev": 0.169,
+   "spread_rel": 0.126,
+   "tick_rel": 0.645
   },
-  "drift": 4.378,
-  "drift_pct_vs_ref": 90.8,
+  "drift": 4.208,
+  "drift_pct_vs_ref": 90.1,
   "family_drift": {
-   "TB": 3.032,
-   "MR": 3.205,
-   "SC": 3.364
+   "TB": 2.85,
+   "MR": 2.942,
+   "SC": 3.006
   },
   "family_drift_pct_vs_ref": {
-   "TB": 61.2,
-   "MR": 63.1,
-   "SC": 84.0
+   "TB": 52.7,
+   "MR": 47.1,
+   "SC": 76.8
   },
   "what_moved": [
-   "The spread vs its 60-day median rose 0.8 sd over five days to the 60th percentile of 2021-2024 (weighs on TB, MR, SC).",
-   "The M15 return autocorrelation rose 0.4 sd over five days to the 43rd percentile of 2021-2024 (favours TB; weighs on MR).",
-   "The breakout follow-through rate fell 0.3 sd over five days to the 55th percentile of 2021-2024 (favours MR; weighs on TB)."
+   "The daily range vs ATR rose 0.5 sd over five days to the 48th percentile of 2021-2024.",
+   "The tick intensity vs its 60-day median fell 0.5 sd over five days to the 74th percentile of 2021-2024 (favours SC).",
+   "The timing of the daily high and low fell 0.5 sd over five days to the 62nd percentile of 2021-2024 (favours SC)."
   ]
  },
  "nowcast": {
@@ -221,7 +221,7 @@
  },
  "benchmark_relative": {
   "label": "Descriptive comparison of live production accounts with their family's probe reading; not a forecast, not a sizing instruction",
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "definition": "alpha20 = mean of the account's daily z over the trailing 20 business days minus beta x the family probe reading z on the same date; beta = 1.0 for every family (fixed, not fitted); accounts active on the date with at least 15 of the 20 days active",
   "beta": {
    "TB": 1.0,
@@ -234,32 +234,32 @@
   "note": "Descriptive comparison of each live account with its family's probe reading; not a forecast, not a sizing instruction. The two sides are standardised differently (daily z of account returns against a two-year z of per-trade R), so alpha20 is a comparison, not a measured excess return.",
   "families": {
    "TB": {
-    "reading_z": 0.2158,
+    "reading_z": 0.2154,
     "n_scored": 14,
-    "median_acct_z20": 0.1147,
-    "median_alpha20": -0.1011,
-    "alpha20_p25": -0.366,
-    "alpha20_p75": -0.0439,
+    "median_acct_z20": 0.0975,
+    "median_alpha20": -0.1178,
+    "alpha20_p25": -0.3337,
+    "alpha20_p75": -0.0538,
     "share_above_benchmark": 0.2143
    },
    "MR": {
-    "reading_z": -0.0019,
-    "n_scored": 8,
-    "median_acct_z20": -0.2113,
-    "median_alpha20": -0.2095,
-    "alpha20_p25": -0.2417,
-    "alpha20_p75": -0.0552,
-    "share_above_benchmark": 0.25
+    "reading_z": 0.0307,
+    "n_scored": 9,
+    "median_acct_z20": -0.156,
+    "median_alpha20": -0.1867,
+    "alpha20_p25": -0.2663,
+    "alpha20_p75": -0.0307,
+    "share_above_benchmark": 0.1111
    },
    "SC": {
-    "reading_z": 0.2928,
+    "reading_z": 0.3189,
     "n_scored": 4
    }
   }
  },
  "external_panel": {
   "label": "Hypothetical model accounts; descriptive; not investment performance, not a forecast, not a sizing instruction",
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "source": "Collective2 General API v4 (read-only)",
   "route": "daily",
   "commission_plan": 0,
@@ -309,34 +309,34 @@
   "families": {
    "TB": {
     "members": 9,
-    "z20": -0.006,
-    "percentile_2y": 56.0,
-    "date": "2026-12-11",
-    "days_with_ge5_members": 1291,
+    "z20": -0.041,
+    "percentile_2y": 36.7,
+    "date": "2026-12-14",
+    "days_with_ge5_members": 1292,
     "first_day_ge5_members": "2022-01-03"
    },
    "MR": {
-    "members": 23,
-    "z20": -0.209,
-    "percentile_2y": 0.2,
-    "date": "2026-12-11",
-    "days_with_ge5_members": 1291,
+    "members": 22,
+    "z20": -0.174,
+    "percentile_2y": 1.8,
+    "date": "2026-12-14",
+    "days_with_ge5_members": 1292,
     "first_day_ge5_members": "2022-01-03"
    },
    "SC": {
     "members": 12,
-    "z20": -0.118,
-    "percentile_2y": 9.1,
-    "date": "2026-12-11",
-    "days_with_ge5_members": 1291,
+    "z20": -0.14,
+    "percentile_2y": 5.2,
+    "date": "2026-12-14",
+    "days_with_ge5_members": 1292,
     "first_day_ge5_members": "2022-01-03"
    },
    "ALL": {
-    "members": 83,
-    "z20": -0.174,
-    "percentile_2y": 0.4,
-    "date": "2026-12-11",
-    "days_with_ge5_members": 1291,
+    "members": 82,
+    "z20": -0.172,
+    "percentile_2y": 0.8,
+    "date": "2026-12-14",
+    "days_with_ge5_members": 1292,
     "first_day_ge5_members": "2022-01-03"
    }
   },
@@ -385,7 +385,7 @@
    }
   },
   "history_csv": "data/external_panel_history.csv",
-  "provisional_from": "2026-11-30",
+  "provisional_from": "2026-12-01",
   "provisional_weekdays": 10,
   "t1_external_update": {
    "run_date": "2026-11-18",
@@ -422,17 +422,17 @@
   },
   "revisions_csv": "data/external_panel_revisions.csv",
   "revision_check": {
-   "print_date": "2026-12-14",
-   "base_print": "2026-12-13",
-   "rows_revised": 12,
-   "oldest_revised_date": "2026-11-26",
-   "rows_revised_before_window": 2,
+   "print_date": "2026-12-15",
+   "base_print": "2026-12-14",
+   "rows_revised": 2,
+   "oldest_revised_date": "2026-12-07",
+   "rows_revised_before_window": 0,
    "t1_verdict_changed": 0,
    "entry_rule_met": 0,
    "max_abs_z20_change_from_older_rows": {
     "TB": 0.0,
     "MR": 0.0,
-    "SC": 0.001,
+    "SC": 0.0,
     "ALL": 0.0
    },
    "bar": 0.05
