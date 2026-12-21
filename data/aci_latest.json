@@ -1,7 +1,7 @@
 {
  "methodology_version": "0.2",
  "live_since": "2026-10-26",
- "as_of": "2026-12-19 22:22",
+ "as_of": "2026-12-20 22:23",
  "status": "live",
  "readings_through": "2026-12-18",
  "scoreboard_through": "2026-12-18",
@@ -40,7 +40,7 @@
  },
  "scoreboard": {
   "label": "Coincident; live production accounts; lagging by construction",
-  "as_of": "2026-12-19 22:11",
+  "as_of": "2026-12-20 22:12",
   "data_through": "2026-12-18",
   "tiers": [
    "P1"
@@ -100,7 +100,7 @@
  },
  "pattern_integrity": {
   "label": "Leading candidate features; descriptive until T2 passes",
-  "as_of": "2026-12-19 21:59",
+  "as_of": "2026-12-20 21:59",
   "reading_date": "2026-12-18",
   "data_through": {
    "XAUUSD": "2026-12-18",
@@ -118,10 +118,10 @@
    "USDCAD": "2026-12-18",
    "GBPCHF": "2026-12-18",
    "RUSS2000": "2026-12-18",
-   "ETHUSD": "2026-12-19",
+   "ETHUSD": "2026-12-20",
    "GBPUSD": "2026-12-18",
    "EURJPY": "2026-12-18",
-   "BTCUSD": "2026-12-19",
+   "BTCUSD": "2026-12-20",
    "EURCHF": "2026-12-18",
    "CADJPY": "2026-12-18",
    "CHFJPY": "2026-12-18",
@@ -259,15 +259,15 @@
   "route": "daily",
   "commission_plan": 0,
   "embargo_days": null,
-  "members": 251,
-  "note": "Hypothetical model accounts on Collective2 (forex and futures strategies; simulated fills, default commission plan); each strategy's daily return is the change in its own end-of-day model-account equity. Non-subscribers see a manager's record only after that manager's publication delay, so the panel's last day can lag the print. Aggregates only; individual strategies are not shown. Of the 746 strategies in the 2022-01-03 snapshot, 173 are no longer served by the API, among them 50 of the 173 forex or futures strategies with 30 or more trades at that date, so the panel's 22 dead members understate attrition and the 2022 cohort is not survivorship-free; strategies created after 2022-01-03 that died before the pull are also missing. 157 of the 251 members have no defined standardised return in the last 20 weekdays (flat equity, a series that ended, or a dead strategy); the automation share of the members is not available from the API's details record.",
+  "members": 250,
+  "note": "Hypothetical model accounts on Collective2 (forex and futures strategies; simulated fills, default commission plan); each strategy's daily return is the change in its own end-of-day model-account equity. Non-subscribers see a manager's record only after that manager's publication delay, so the panel's last day can lag the print. Aggregates only; individual strategies are not shown. Of the 746 strategies in the 2022-01-03 snapshot, 173 are no longer served by the API, among them 50 of the 173 forex or futures strategies with 30 or more trades at that date, so the panel's 22 dead members understate attrition and the 2022 cohort is not survivorship-free; strategies created after 2022-01-03 that died before the pull are also missing. 157 of the 250 members have no defined standardised return in the last 20 weekdays (flat equity, a series that ended, or a dead strategy); the automation share of the members is not available from the API's details record.",
   "definition": "Per strategy: daily return standardised by its own trailing 120-day sd (clipped at +-6); family return = equal-weight mean over the family's members with at least 5 members that day; 20-day = mean of the last 20 days (at least 15). Family tags come from each strategy's closed trades (panel-internal terciles, frozen).",
   "attrition": {
    "n_snapshot": 746,
    "n_unserved_snapshot": 173,
    "n_cohort_fxfut30": 173,
    "n_cohort_unserved": 50,
-   "n_members": 251,
+   "n_members": 250,
    "n_members_dead": 22,
    "n_members_without_recent_z": 157,
    "recent_window_weekdays": 20,
@@ -309,25 +309,25 @@
     "first_day_ge5_members": "2022-01-03"
    },
    "MR": {
-    "members": 10,
-    "z20": -0.014,
-    "percentile_2y": 60.3,
+    "members": 14,
+    "z20": 0.004,
+    "percentile_2y": 73.0,
     "date": "2026-12-18",
     "days_with_ge5_members": 1296,
     "first_day_ge5_members": "2022-01-03"
    },
    "SC": {
-    "members": 6,
-    "z20": 0.016,
-    "percentile_2y": 57.9,
+    "members": 5,
+    "z20": 0.039,
+    "percentile_2y": 67.7,
     "date": "2026-12-18",
     "days_with_ge5_members": 1296,
     "first_day_ge5_members": "2022-01-03"
    },
    "ALL": {
-    "members": 38,
-    "z20": -0.073,
-    "percentile_2y": 34.9,
+    "members": 44,
+    "z20": -0.063,
+    "percentile_2y": 41.7,
     "date": "2026-12-18",
     "days_with_ge5_members": 1296,
     "first_day_ge5_members": "2022-01-03"
@@ -415,18 +415,18 @@
   },
   "revisions_csv": "data/external_panel_revisions.csv",
   "revision_check": {
-   "print_date": "2026-12-19",
-   "base_print": "2026-12-18",
-   "rows_revised": 5,
-   "oldest_revised_date": "2026-12-11",
-   "rows_revised_before_window": 0,
+   "print_date": "2026-12-20",
+   "base_print": "2026-12-19",
+   "rows_revised": 227,
+   "oldest_revised_date": "2026-01-19",
+   "rows_revised_before_window": 218,
    "t1_verdict_changed": 0,
    "entry_rule_met": 0,
    "max_abs_z20_change_from_older_rows": {
     "TB": 0.0,
     "MR": 0.0,
-    "SC": 0.0,
-    "ALL": 0.0
+    "SC": 0.005,
+    "ALL": 0.0087
    },
    "bar": 0.05
   }
