@@ -1,10 +1,10 @@
 {
  "methodology_version": "0.2",
  "live_since": "2026-10-26",
- "as_of": "2026-12-20 22:23",
+ "as_of": "2026-12-21 22:42",
  "status": "live",
  "readings_through": "2026-12-18",
- "scoreboard_through": "2026-12-18",
+ "scoreboard_through": "2026-12-21",
  "public_url": "https://thecryptocrat.github.io/algo-consistency-index/",
  "probe_index": {
   "date": "2026-12-18",
@@ -13,7 +13,12 @@
   "n_symbols": 17,
   "complete": true,
   "complete_rule": "A family reading is published only for a day on which all 17 probe symbols have a reading for every leg (from the 2026-11-19 print, applied from the 2026-11-05 row; earlier rows stay as published). The history CSV carries probe_n_symbols and probe_complete for every row.",
-  "pending_days": [],
+  "pending_days": [
+   {
+    "date": "2026-12-21",
+    "n_symbols": 6
+   }
+  ],
   "label": "Hypothetical probe results on historical ticks with published costs; not investment performance",
   "families": {
    "TB": {
@@ -40,12 +45,14 @@
  },
  "scoreboard": {
   "label": "Coincident; live production accounts; lagging by construction",
-  "as_of": "2026-12-20 22:12",
-  "data_through": "2026-12-18",
+  "as_of": "2026-12-21 22:31",
+  "data_through": "2026-12-21",
   "tiers": [
    "P1"
   ],
-  "trailing_sparse_days_dropped": [],
+  "trailing_sparse_days_dropped": [
+   "2026-12-22"
+  ],
   "membership": "all Bachelier accounts with a family tag and >=10 trading days (decision 2026-10-27); active = first appearance to last trade + 10 business days",
   "dd_budget_placeholder": true,
   "sprt_calibration_fallback_accounts": 103,
@@ -53,31 +60,31 @@
    "TB": {
     "n_active": 15.0,
     "breadth": 0.6667,
-    "mom_mean_z": 0.0995,
-    "mom_se": 0.0867,
-    "M": 1.1483,
-    "S": 98.7179,
+    "mom_mean_z": 0.091,
+    "mom_se": 0.0872,
+    "M": 1.0436,
+    "S": 96.8153,
     "dd_load": 0.1337,
     "kill_count": 0.0,
     "kill_share": 0.0,
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "accounts": 31,
-    "S_history_days": 157,
+    "S_history_days": 158,
     "S_note": "percentile over the family's own M history (expanding, spec: trailing 2 years once available)"
    },
    "MR": {
     "n_active": 9.0,
     "breadth": 0.4444,
-    "mom_mean_z": -0.0763,
-    "mom_se": 0.0585,
-    "M": -1.3033,
-    "S": 32.2476,
-    "dd_load": 0.7769,
+    "mom_mean_z": -0.0705,
+    "mom_se": 0.06,
+    "M": -1.1747,
+    "S": 39.2857,
+    "dd_load": 0.7771,
     "kill_count": 3.0,
     "kill_share": 0.3333,
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "accounts": 28,
-    "S_history_days": 308,
+    "S_history_days": 309,
     "S_note": "percentile over the family's own M history (expanding, spec: trailing 2 years once available)"
    },
    "SC": {
@@ -96,29 +103,29 @@
     "S_note": "percentile over the family's own M history (expanding, spec: trailing 2 years once available)"
    }
   },
-  "headline_S": 72.8
+  "headline_S": 74.52
  },
  "pattern_integrity": {
   "label": "Leading candidate features; descriptive until T2 passes",
-  "as_of": "2026-12-20 21:59",
+  "as_of": "2026-12-21 22:19",
   "reading_date": "2026-12-18",
   "data_through": {
    "XAUUSD": "2026-12-18",
    "US500": "2026-12-18",
-   "EURUSD": "2026-12-18",
+   "EURUSD": "2026-12-21",
    "USDJPY": "2026-12-18",
-   "AUDUSD": "2026-12-18",
-   "AUDJPY": "2026-12-18",
+   "AUDUSD": "2026-12-21",
+   "AUDJPY": "2026-12-21",
    "GBPJPY": "2026-12-18",
    "US30": "2026-12-18",
    "USDCHF": "2026-12-18",
    "USTECH": "2026-12-18",
-   "AUDNZD": "2026-12-18",
+   "AUDNZD": "2026-12-21",
    "NZDUSD": "2026-12-18",
    "USDCAD": "2026-12-18",
-   "GBPCHF": "2026-12-18",
+   "GBPCHF": "2026-12-21",
    "RUSS2000": "2026-12-18",
-   "ETHUSD": "2026-12-20",
+   "ETHUSD": "2026-12-21",
    "GBPUSD": "2026-12-18",
    "EURJPY": "2026-12-18",
    "BTCUSD": "2026-12-20",
@@ -167,8 +174,8 @@
    "er20": -0.02,
    "ac15_5d": -0.456,
    "vr5": -0.435,
-   "bo_follow": 0.213,
-   "mr_hit": 0.112,
+   "bo_follow": 0.186,
+   "mr_hit": 0.127,
    "sess_fid": 0.563,
    "hl_time_dev": 0.036,
    "spread_rel": 0.376,
@@ -177,12 +184,12 @@
   "drift": 4.079,
   "drift_pct_vs_ref": 88.4,
   "family_drift": {
-   "TB": 2.364,
+   "TB": 2.365,
    "MR": 2.649,
    "SC": 3.411
   },
   "family_drift_pct_vs_ref": {
-   "TB": 24.6,
+   "TB": 24.7,
    "MR": 31.1,
    "SC": 85.0
   },
@@ -234,7 +241,7 @@
     "median_acct_z20": 0.1635,
     "median_alpha20": -0.083,
     "alpha20_p25": -0.4137,
-    "alpha20_p75": 0.1529,
+    "alpha20_p75": 0.1553,
     "share_above_benchmark": 0.3333
    },
    "MR": {
@@ -303,15 +310,17 @@
   },
   "families": {
    "TB": {
-    "members": 4,
-    "note": "fewer than 5 members on the as-of day",
-    "days_with_ge5_members": 1295,
+    "members": 6,
+    "z20": 0.016,
+    "percentile_2y": 64.9,
+    "date": "2026-12-18",
+    "days_with_ge5_members": 1296,
     "first_day_ge5_members": "2022-01-03"
    },
    "MR": {
     "members": 14,
-    "z20": 0.004,
-    "percentile_2y": 73.0,
+    "z20": 0.003,
+    "percentile_2y": 72.4,
     "date": "2026-12-18",
     "days_with_ge5_members": 1296,
     "first_day_ge5_members": "2022-01-03"
@@ -325,9 +334,9 @@
     "first_day_ge5_members": "2022-01-03"
    },
    "ALL": {
-    "members": 44,
-    "z20": -0.063,
-    "percentile_2y": 41.7,
+    "members": 47,
+    "z20": -0.066,
+    "percentile_2y": 40.3,
     "date": "2026-12-18",
     "days_with_ge5_members": 1296,
     "first_day_ge5_members": "2022-01-03"
@@ -415,18 +424,18 @@
   },
   "revisions_csv": "data/external_panel_revisions.csv",
   "revision_check": {
-   "print_date": "2026-12-20",
-   "base_print": "2026-12-19",
-   "rows_revised": 227,
-   "oldest_revised_date": "2026-01-19",
-   "rows_revised_before_window": 218,
+   "print_date": "2026-12-21",
+   "base_print": "2026-12-20",
+   "rows_revised": 5,
+   "oldest_revised_date": "2026-12-14",
+   "rows_revised_before_window": 0,
    "t1_verdict_changed": 0,
    "entry_rule_met": 0,
    "max_abs_z20_change_from_older_rows": {
     "TB": 0.0,
     "MR": 0.0,
-    "SC": 0.005,
-    "ALL": 0.0087
+    "SC": 0.0,
+    "ALL": 0.0
    },
    "bar": 0.05
   }
