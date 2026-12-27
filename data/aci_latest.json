@@ -1,7 +1,7 @@
 {
  "methodology_version": "0.2",
  "live_since": "2026-10-26",
- "as_of": "2026-12-25 22:40",
+ "as_of": "2026-12-26 22:22",
  "status": "live",
  "readings_through": "2026-12-24",
  "scoreboard_through": "2026-12-24",
@@ -45,7 +45,7 @@
  },
  "scoreboard": {
   "label": "Coincident; live production accounts; lagging by construction",
-  "as_of": "2026-12-25 22:29",
+  "as_of": "2026-12-26 22:11",
   "data_through": "2026-12-24",
   "tiers": [
    "P1"
@@ -107,7 +107,7 @@
  },
  "pattern_integrity": {
   "label": "Leading candidate features; descriptive until T2 passes",
-  "as_of": "2026-12-25 22:17",
+  "as_of": "2026-12-26 21:59",
   "reading_date": "2026-12-24",
   "data_through": {
    "XAUUSD": "2026-12-24",
@@ -125,10 +125,10 @@
    "USDCAD": "2026-12-24",
    "GBPCHF": "2026-12-24",
    "RUSS2000": "2026-12-24",
-   "ETHUSD": "2026-12-25",
+   "ETHUSD": "2026-12-26",
    "GBPUSD": "2026-12-24",
    "EURJPY": "2026-12-24",
-   "BTCUSD": "2026-12-24",
+   "BTCUSD": "2026-12-26",
    "EURCHF": "2026-12-24",
    "CADJPY": "2026-12-24",
    "CHFJPY": "2026-12-24",
@@ -174,18 +174,18 @@
    "er20": -0.242,
    "ac15_5d": -0.286,
    "vr5": -0.206,
-   "bo_follow": -0.211,
-   "mr_hit": 0.432,
+   "bo_follow": -0.214,
+   "mr_hit": 0.424,
    "sess_fid": -0.227,
    "hl_time_dev": 0.511,
    "spread_rel": 1.191,
    "tick_rel": -1.13
   },
   "drift": 3.892,
-  "drift_pct_vs_ref": 84.7,
+  "drift_pct_vs_ref": 84.8,
   "family_drift": {
-   "TB": 1.91,
-   "MR": 2.033,
+   "TB": 1.909,
+   "MR": 2.032,
    "SC": 2.961
   },
   "family_drift_pct_vs_ref": {
@@ -261,7 +261,7 @@
  },
  "external_panel": {
   "label": "Hypothetical model accounts; descriptive; not investment performance, not a forecast, not a sizing instruction",
-  "date": "2026-12-23",
+  "date": "2026-12-25",
   "source": "Collective2 General API v4 (read-only)",
   "route": "daily",
   "commission_plan": 0,
@@ -310,35 +310,31 @@
   },
   "families": {
    "TB": {
-    "members": 6,
-    "z20": -0.009,
-    "percentile_2y": 54.6,
-    "date": "2026-12-23",
-    "days_with_ge5_members": 1298,
+    "members": 3,
+    "note": "fewer than 5 members on the as-of day",
+    "days_with_ge5_members": 1300,
     "first_day_ge5_members": "2022-01-03"
    },
    "MR": {
-    "members": 19,
-    "z20": -0.053,
-    "percentile_2y": 22.8,
-    "date": "2026-12-23",
-    "days_with_ge5_members": 1298,
+    "members": 5,
+    "z20": -0.1,
+    "percentile_2y": 10.7,
+    "date": "2026-12-25",
+    "days_with_ge5_members": 1300,
     "first_day_ge5_members": "2022-01-03"
    },
    "SC": {
-    "members": 10,
-    "z20": -0.016,
-    "percentile_2y": 38.7,
-    "date": "2026-12-23",
-    "days_with_ge5_members": 1298,
+    "members": 3,
+    "note": "fewer than 5 members on the as-of day",
+    "days_with_ge5_members": 1300,
     "first_day_ge5_members": "2022-01-03"
    },
    "ALL": {
-    "members": 66,
-    "z20": -0.098,
-    "percentile_2y": 20.2,
-    "date": "2026-12-23",
-    "days_with_ge5_members": 1298,
+    "members": 17,
+    "z20": -0.109,
+    "percentile_2y": 14.3,
+    "date": "2026-12-25",
+    "days_with_ge5_members": 1301,
     "first_day_ge5_members": "2022-01-03"
    }
   },
@@ -387,7 +383,7 @@
    }
   },
   "history_csv": "data/external_panel_history.csv",
-  "provisional_from": "2026-12-10",
+  "provisional_from": "2026-12-14",
   "provisional_weekdays": 10,
   "t1_external_update": {
    "run_date": "2026-11-18",
@@ -424,10 +420,10 @@
   },
   "revisions_csv": "data/external_panel_revisions.csv",
   "revision_check": {
-   "print_date": "2026-12-25",
-   "base_print": "2026-12-24",
-   "rows_revised": 5,
-   "oldest_revised_date": "2026-12-17",
+   "print_date": "2026-12-26",
+   "base_print": "2026-12-25",
+   "rows_revised": 4,
+   "oldest_revised_date": "2026-12-18",
    "rows_revised_before_window": 0,
    "t1_verdict_changed": 0,
    "entry_rule_met": 0,
